@@ -1,19 +1,19 @@
 # SPIDEST Attendance
 
-Repository ini memuat frontend SPIDEST Attendance untuk GitHub Pages. Backend Google Apps Script, Google Sheets, Google Drive, PIN, serta Script Properties tetap menjadi sistem yang sudah ada dan tidak diubah oleh frontend ini.
+GitHub Pages digunakan sebagai alamat pendek/pintu masuk menuju Web App Google Apps Script yang sudah ada.
 
-## GitHub Pages
+## Link untuk karyawan
 
-Workflow `.github/workflows/deploy-pages.yml` akan menjalankan deploy ketika ada push ke branch `main`. Di GitHub buka **Settings → Pages**, lalu pada **Build and deployment → Source** pilih **GitHub Actions**.
+https://badbedul.github.io/absensi-spidest/
 
-Alamat situs: https://badbedul.github.io/absensi-spidest/
+Link tersebut otomatis membuka Web App Apps Script:
+https://script.google.com/macros/s/AKfycbwIuym1RipCXgeaJkjt1s9j6EMq8zKysdg4WbDNC8ESmB2lVhWOgxkvchrNmM_dBIok/exec
 
-## Koneksi API
+## Arsitektur
 
-Frontend memanggil Cloudflare Worker melalui `config.js`. Setelah Worker di-deploy, ubah nilai `window.SPIDEST_API_URL` menjadi URL Worker.
+- GitHub Pages: hanya sebagai pintu masuk/link pendek.
+- Google Apps Script: menjalankan tampilan absensi, logika aplikasi, dan backend.
+- Google Sheets: database absensi dan karyawan yang sudah ada.
+- Google Drive: penyimpanan foto yang sudah ada.
 
-Atur dua environment secrets di Cloudflare Worker:
-- `GAS_WEB_APP_URL`: URL Web App Apps Script yang sudah ada dan berakhir dengan `/exec`.
-- `SPIDEST_API_KEY`: nilai Script Property `SPIDEST_API_KEY` pada Apps Script yang sama.
-
-Jangan memasukkan API key, PIN karyawan, atau PIN admin ke repository publik. Apps Script backend dan spreadsheet tidak perlu dibuat ulang.
+**Tidak menggunakan Cloudflare.** Tidak ada perubahan pada Code.gs, Script Properties, PIN, spreadsheet, atau folder Drive. Frontend asli disimpan di apps-script/Index.html untuk arsip source.
